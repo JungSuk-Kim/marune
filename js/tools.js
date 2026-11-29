@@ -562,7 +562,7 @@
 (function(){
   const tabs = document.getElementById("toolTabs"); if(!tabs) return;
   const { store } = window.CM;
-  const names = ["wheel", "draw", "dice", "ladder", "ppopgi"];
+  const names = ["wheel", "draw", "dice", "ladder", "ppopgi", "gif"];
   function show(name, push){
     if(!names.includes(name)) name = "wheel";
     tabs.querySelectorAll("[data-tool]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tool === name)));

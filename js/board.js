@@ -331,6 +331,21 @@
       if(!u) return;
       const want = params.get("cat");
       $("cat").innerHTML = allowed.map(b => '<option value="' + esc(b.id) + '"' + (b.id === want ? " selected" : "") + '>' + esc(b.label) + '</option>').join("");
+      if(params.get("gif") && !gifTaken){ gifTaken = true; takeGif(); }
+    }
+    /* 방송 도구 > 움짤 만들기에서 "게시판에 올리기"로 넘어온 GIF 를 본문에 넣음 */
+    let gifTaken = false;
+    function takeGif(){
+      let req; try{ req = indexedDB.open("marune-handoff", 1); }catch(e){ return; }
+      req.onupgradeneeded = () => req.result.createObjectStore("files");
+      req.onsuccess = () => {
+        const st = req.result.transaction("files", "readwrite").objectStore("files"), g = st.get("gif");
+        g.onsuccess = () => {
+          const v = g.result; st.delete("gif");
+          if(!v || !v.blob || Date.now() - v.at > 3600000) return;
+          setTimeout(() => addImages([new File([v.blob], v.name || "움짤.gif", { type: "image/gif" })]), 300);
+        };
+      };
     }
     $("loginHere").addEventListener("click", loginModal);
     /* 본문 편집기: 글·사진·서식을 함께. 저장할 때는 걸러진 HTML 로 보냄 (앞에 <!--rich--> 표시) */
