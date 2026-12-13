@@ -117,7 +117,7 @@
   }
   const BS = window.BoardStore;
   if(BS){
-    BS.ready.then(() => BS.list({ size: 5, page: 1 })).then(r => {
+    BS.ready.then(() => BS.list({ size: matchMedia("(min-width:761px)").matches ? 7 : 5, page: 1 })).then(r => {
       $("boardList").innerHTML = r.items.length ? r.items.map(p =>
         '<a href="' + url("post.html?id=" + p.id) + '"><span class="cat ' + esc(p.category) + '">' + esc(BS.label(p.category)) + '</span><span class="t">' + esc(p.title)
         + (p.comments ? ' <small class="num" style="color:var(--cherry)">[' + p.comments + ']</small>' : "") + '</span><time class="num">' + shortDate(p.createdAt) + '</time></a>').join("")

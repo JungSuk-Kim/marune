@@ -81,6 +81,11 @@
     + '</div></div>';
   const slotH = document.getElementById("site-header");
   if(slotH) slotH.replaceWith(header);
+  /* 휴대폰 메뉴: 지금 보는 메뉴가 보이도록 옆으로 밀어 둠 */
+  requestAnimationFrame(() => {
+    const nav = header.querySelector("nav.main.left"), cur = nav && nav.querySelector('[aria-current="page"]');
+    if(nav && cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2);
+  });
 
   /* ── 푸터 ── */
   const footer = document.createElement("footer");

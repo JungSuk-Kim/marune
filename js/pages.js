@@ -27,8 +27,9 @@
         '<article class="sig"><div class="sig-art"' + (s.image ? ' style="background-image:url(&quot;' + esc(asset(s.image)) + '&quot;)"' : "") + '>' + (s.image ? "" : pc(s.icon || 6)) + '</div>'
         + '<div class="sig-top"><span class="count num">' + Number(s.count).toLocaleString() + '<small>개</small></span><span class="chip">' + esc(s.category) + '</span></div>'
         + '<b>' + esc(s.name) + '</b><p>' + esc(s.desc || "") + '</p></article>').join("")
-        : '<p class="empty">등록된 시그가 없어요</p>';
+        : '<p class="empty big"><span class="e-ico">🍒</span>시그 목록을 준비하고 있어요<small>정리되는 대로 올라와요</small></p>';
     });
+    $("tabs").hidden = !items.length;
   }
 
   /* ── 자료실 ── */
