@@ -117,12 +117,14 @@
   }
   const BS = window.BoardStore;
   if(BS){
-    BS.ready.then(() => BS.list({ size: matchMedia("(min-width:761px)").matches ? 7 : 5, page: 1 })).then(r => {
+    /* 게시판 서버가 응답하지 않으면 8초 뒤 안내를 띄움 (빈 칸으로 남지 않게) */
+    const timeout = new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 8000));
+    Promise.race([BS.ready.then(() => BS.list({ size: matchMedia("(min-width:761px)").matches ? 7 : 5, page: 1 })), timeout]).then(r => {
       $("boardList").innerHTML = r.items.length ? r.items.map(p =>
         '<a href="' + url("post.html?id=" + p.id) + '"><span class="cat ' + esc(p.category) + '">' + esc(BS.label(p.category)) + '</span><span class="t">' + esc(p.title)
         + (p.comments ? ' <small class="num" style="color:var(--cherry)">[' + p.comments + ']</small>' : "") + '</span><time class="num">' + shortDate(p.createdAt) + '</time></a>').join("")
         : '<p class="empty">아직 글이 없어요</p>';
-    }).catch(() => { $("boardList").innerHTML = '<p class="empty">글을 불러오지 못했어요</p>'; });
+    }).catch(() => { $("boardList").innerHTML = '<p class="empty">게시판을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요</p>'; });
   }
 
   /* ── 퍼스나콘 ── */
